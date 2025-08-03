@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>RiskGPT: RiskLens [BETA]</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+<body>
+  <h2>RiskGPT: RiskLens [BETA]</h2>
+  <form method="POST">
+    <label for="business_name">Business or Individual's Name:</label>
+    <input type="text" id="business_name" name="business_name" required><br><br>
+
+    <label for="location">Location (searches nearby areas too):</label>
+    <input type="text" id="location" name="location" required><br><br>
+
+    <label for="website">Website (optional):</label>
+    <input type="url" id="website" name="website"><br><br>
+
+    <button type="submit">Submit Deep Review</button>
+  </form>
+
+  {% if risk_assessment %}
+    <h3>Risk Assessment Result:</h3>
+    <pre>{{ risk_assessment | tojson(indent=2) }}</pre>
+  {% endif %}
+
+</body>
+</html>
